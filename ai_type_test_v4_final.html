@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 AI DNA 유형 테스트 | SDC AI Lab</title>
+<meta name="description" content="16가지 질문으로 알아보는 나의 AI 활용 유형 & 닮은 테크 리더. 당신은 일론 머스크형? 샘 알트먼형?">
+<!-- OG Tags -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="나의 AI DNA 유형은? 🧬 | SDC AI Lab">
+<meta property="og:description" content="16가지 질문으로 알아보는 나의 AI 유형 테스트. 일론 머스크·샘 알트먼·젠슨 황 중 누구와 닮았을까? 3분 무료 테스트">
+<meta property="og:image" content="https://og-image-placeholder.com/ai-dna-test.png">
+<meta property="og:url" content="">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="나의 AI DNA 유형은? 🧬">
+<meta name="twitter:description" content="16가지 질문으로 알아보는 나의 AI 유형. 테크 리더 매칭 포함. 3분 무료 테스트">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --surface: #fdfaf4;
+  --card: #ffffff;
+  --ink: #1a1a2e;
+  --ink2: #3d3d5c;
+  --muted: #8a8a9a;
+  --border: #e0dbd0;
+  --accent: #ff4d4d;
+  --accent2: #ff8c42;
+  --blue: #2d6be4;
+  --green: #00b894;
+  --gold: #f4b942;
+  --purple: #7c3aed;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', sans-serif;
+  min-height: 100vh;
+}
+
+/* ─── NOISE TEXTURE overlay ─── */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:999;
+}
+
+.wrap { max-width:680px; margin:0 auto; padding:32px 20px 80px; }
+
+/* ─── INTRO ─── */
+#intro {
+  min-height:100vh;
+  display:flex; flex-direction:column; justify-content:center;
+  text-align:center;
+  animation: fadeIn .8s ease both;
+}
+
+.logo-chip {
+  display:inline-block;
+  background: var(--ink);
+  color: var(--bg);
+  font-family:'Space Mono',monospace;
+  font-size:10px; letter-spacing:3px;
+  padding:6px 16px; border-radius:2px;
+  margin-bottom:28px;
+}
+
+.intro-title {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:clamp(40px,9vw,72px);
+  line-height:1.05;
+  color:var(--ink);
+  margin-bottom:8px;
+  position:relative;
+}
+
+.intro-title em {
+  color:var(--accent);
+  font-style:normal;
+  position:relative;
+  display:inline-block;
+}
+
+.intro-title em::after {
+  content:'';
+  position:absolute;
+  bottom:-4px; left:0; right:0;
+  height:5px;
+  background:var(--accent);
+  transform:skewX(-8deg);
+}
+
+.intro-sub {
+  font-size:15px; color:var(--muted);
+  line-height:1.7; margin:20px auto 0; max-width:400px;
+}
+
+.intro-tags {
+  display:flex; flex-wrap:wrap; gap:8px;
+  justify-content:center; margin:24px 0 36px;
+}
+
+.tag {
+  background:var(--border);
+  color:var(--ink2);
+  font-size:12px;
+  padding:5px 12px;
+  border-radius:100px;
+  font-family:'Space Mono',monospace;
+}
+
+.btn-start {
+  display:inline-block;
+  background:var(--ink);
+  color:var(--bg);
+  font-family:'Black Han Sans',sans-serif;
+  font-size:20px;
+  padding:18px 56px;
+  border-radius:4px;
+  border:none; cursor:pointer;
+  transition:transform .15s, box-shadow .15s;
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.btn-start:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--accent); }
+.btn-start:active { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--accent); }
+
+.intro-note {
+  font-size:12px; color:var(--muted);
+  margin-top:16px; font-family:'Space Mono',monospace;
+}
+
+/* ─── QUIZ ─── */
+#quiz { display:none; }
+
+.quiz-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:28px;
+  animation: fadeIn .4s ease both;
+}
+
+.q-counter {
+  font-family:'Space Mono',monospace;
+  font-size:13px; color:var(--muted);
+}
+
+.q-counter strong { color:var(--ink); font-size:18px; }
+
+.prog-dots {
+  display:flex; gap:5px; flex-wrap:wrap; max-width:220px; justify-content:flex-end;
+}
+
+.dot {
+  width:10px; height:10px; border-radius:50%;
+  background:var(--border);
+  transition:background .3s;
+}
+.dot.done { background:var(--ink); }
+.dot.active { background:var(--accent); }
+
+/* Question card */
+.q-wrap {
+  background:var(--card);
+  border:2px solid var(--ink);
+  border-radius:12px;
+  padding:36px 32px;
+  box-shadow:5px 5px 0 var(--ink);
+  margin-bottom:20px;
+  animation: slideUp .35s ease both;
+}
+
+.q-category {
+  display:inline-block;
+  font-family:'Space Mono',monospace;
+  font-size:10px; letter-spacing:2px;
+  text-transform:uppercase;
+  padding:3px 10px;
+  border-radius:2px;
+  margin-bottom:16px;
+  font-weight:700;
+}
+
+.cat-ai   { background:#fff0e0; color:#cc6600; }
+.cat-mbti { background:#e8f4ff; color:#1a5ca8; }
+
+.q-text {
+  font-size:19px; font-weight:700;
+  line-height:1.55; color:var(--ink);
+  margin-bottom:6px;
+}
+
+.q-sub {
+  font-size:13px; color:var(--muted);
+  margin-bottom:24px; line-height:1.5;
+}
+
+.options {
+  display:flex; flex-direction:column; gap:10px;
+}
+
+.opt {
+  display:flex; align-items:flex-start; gap:14px;
+  padding:16px 18px;
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  cursor:pointer;
+  transition:all .18s;
+  background:var(--surface);
+  text-align:left;
+}
+.opt:hover {
+  border-color:var(--ink);
+  background:var(--bg);
+  transform:translateX(4px);
+}
+.opt.sel {
+  border-color:var(--accent);
+  background:#fff5f5;
+  box-shadow:3px 3px 0 var(--accent);
+}
+
+.opt-key {
+  width:26px; height:26px;
+  border-radius:4px;
+  background:var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Space Mono',monospace;
+  font-size:12px; font-weight:700;
+  flex-shrink:0; margin-top:1px;
+  transition:background .18s, color .18s;
+}
+.opt.sel .opt-key { background:var(--accent); color:white; }
+
+.opt-txt { font-size:14px; line-height:1.6; color:var(--ink2); }
+
+.nav-row {
+  display:flex; gap:12px;
+}
+
+.btn-nav {
+  flex:1; padding:14px;
+  border:1.5px solid var(--ink);
+  border-radius:8px;
+  cursor:pointer;
+  font-family:'Black Han Sans',sans-serif;
+  font-size:16px;
+  transition:all .15s;
+}
+
+.btn-nav.secondary {
+  background:transparent; color:var(--ink);
+}
+.btn-nav.secondary:hover { background:var(--border); }
+
+.btn-nav.primary {
+  background:var(--ink); color:var(--bg);
+  box-shadow:3px 3px 0 var(--accent);
+}
+.btn-nav.primary:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--accent); }
+.btn-nav.primary:disabled { opacity:.35; cursor:not-allowed; transform:none; box-shadow:none; }
+
+/* ─── LOADING ─── */
+#loading {
+  display:none;
+  min-height:60vh;
+  flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:24px;
+}
+
+.dna-spinner {
+  width:60px; height:60px;
+  position:relative;
+}
+.dna-spinner::before, .dna-spinner::after {
+  content:'';
+  position:absolute; inset:0;
+  border:3px solid transparent;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+.dna-spinner::before { border-top-color:var(--accent); border-right-color:var(--accent); }
+.dna-spinner::after  { border-bottom-color:var(--ink); border-left-color:var(--ink); animation-direction:reverse; animation-duration:.7s; }
+
+.loading-msg {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:22px; color:var(--ink);
+}
+
+.loading-sub { font-size:13px; color:var(--muted); }
+
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ─── RESULT ─── */
+#result { display:none; animation:fadeIn .6s ease both; }
+
+.result-card {
+  background:var(--card);
+  border:3px solid var(--ink);
+  border-radius:16px;
+  padding:40px 32px;
+  box-shadow:8px 8px 0 var(--ink);
+  margin-bottom:24px;
+  position:relative;
+  overflow:hidden;
+}
+
+.result-card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0; height:6px;
+}
+
+.result-badge-row {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:20px;
+}
+
+.type-chip {
+  font-family:'Space Mono',monospace;
+  font-size:10px; letter-spacing:3px;
+  padding:5px 12px;
+  border-radius:2px;
+  text-transform:uppercase;
+  font-weight:700;
+}
+
+.result-emoji-big {
+  font-size:72px; line-height:1;
+  margin-bottom:8px;
+  display:block;
+}
+
+.result-type-code {
+  font-family:'Space Mono',monospace;
+  font-size:13px; color:var(--muted);
+  margin-bottom:4px;
+  letter-spacing:2px;
+}
+
+.result-name {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:clamp(32px,7vw,52px);
+  line-height:1.1;
+  color:var(--ink);
+  margin-bottom:16px;
+}
+
+.result-name span { display:inline-block; }
+
+.result-desc {
+  font-size:15px; line-height:1.85;
+  color:var(--ink2); margin-bottom:28px;
+}
+
+/* CELEB MATCH */
+.celeb-section {
+  background:var(--bg);
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  margin-bottom:0;
+}
+
+.celeb-label {
+  font-family:'Space Mono',monospace;
+  font-size:10px; letter-spacing:2px;
+  color:var(--muted); text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.celeb-row {
+  display:flex; gap:14px; flex-wrap:wrap;
+}
+
+.celeb-item {
+  display:flex; align-items:center; gap:10px;
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  padding:10px 14px;
+  flex:1; min-width:140px;
+}
+
+.celeb-avatar {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  flex-shrink:0;
+}
+
+.celeb-info {}
+.celeb-name { font-size:14px; font-weight:700; color:var(--ink); }
+.celeb-role { font-size:11px; color:var(--muted); line-height:1.4; }
+.celeb-match { font-family:'Space Mono',monospace; font-size:11px; color:var(--accent); font-weight:700; }
+
+/* TRAITS */
+.traits-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:12px; margin-bottom:24px;
+}
+
+.trait-card {
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+}
+.trait-card h4 {
+  font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--muted); font-family:'Space Mono',monospace;
+  margin-bottom:8px;
+}
+.trait-card p { font-size:13px; line-height:1.6; color:var(--ink2); }
+
+/* RADAR */
+.radar-section {
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:24px;
+  margin-bottom:24px;
+}
+.radar-section h3 {
+  font-family:'Space Mono',monospace;
+  font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:16px;
+}
+
+.stat-row { margin-bottom:12px; }
+.stat-meta { display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px; }
+.stat-name { color:var(--ink); font-weight:600; }
+.stat-num  { font-family:'Space Mono',monospace; color:var(--muted); }
+.stat-track { height:7px; background:var(--border); border-radius:4px; overflow:hidden; }
+.stat-fill { height:100%; border-radius:4px; width:0; transition:width 1.2s cubic-bezier(.4,0,.2,1); }
+
+/* SHARE */
+.share-card {
+  background:var(--ink);
+  border-radius:12px;
+  padding:28px;
+  text-align:center;
+  margin-bottom:24px;
+}
+.share-card h3 {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:22px; color:var(--bg);
+  margin-bottom:8px;
+}
+.share-card p { font-size:13px; color:#aaa; margin-bottom:20px; }
+
+.share-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+
+.btn-share {
+  padding:12px 22px;
+  border-radius:8px;
+  border:none; cursor:pointer;
+  font-family:'Black Han Sans',sans-serif;
+  font-size:15px;
+  transition:transform .15s, box-shadow .15s;
+}
+.btn-kakao { background:#FEE500; color:#3A1D1D; box-shadow:3px 3px 0 #d4b800; }
+.btn-kakao:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 #d4b800; }
+.btn-copy  { background:#fff; color:var(--ink); box-shadow:3px 3px 0 #ccc; }
+.btn-copy:hover  { transform:translate(-1px,-1px); box-shadow:4px 4px 0 #ccc; }
+.btn-retry { background:var(--accent); color:white; box-shadow:3px 3px 0 #c0392b; }
+.btn-retry:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 #c0392b; }
+
+.copy-toast {
+  position:fixed; bottom:32px; left:50%; transform:translateX(-50%);
+  background:var(--ink); color:var(--bg);
+  padding:12px 24px; border-radius:8px;
+  font-size:14px; font-family:'Space Mono',monospace;
+  opacity:0; pointer-events:none;
+  transition:opacity .3s;
+  z-index:9999;
+}
+.copy-toast.show { opacity:1; }
+
+/* ─── RECOMMENDED TOOLS ─── */
+.tools-section {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.tools-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.tools-header h3 {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted);
+}
+
+.affiliate-notice {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; color: var(--muted);
+  background: var(--border);
+  padding: 3px 8px; border-radius: 100px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tool-card {
+  display: block;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .18s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.tool-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.tool-card-top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.tool-emoji { font-size: 22px; line-height: 1; }
+
+.tool-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; letter-spacing: 1px;
+  padding: 2px 7px; border-radius: 100px;
+  background: var(--border); color: var(--muted);
+  text-transform: uppercase; white-space: nowrap;
+}
+
+.tool-tag.primary {
+  background: #fff5e0; color: #b45309;
+}
+
+.tool-name {
+  font-size: 14px; font-weight: 700;
+  color: var(--ink); margin-bottom: 3px;
+}
+
+.tool-desc {
+  font-size: 12px; color: var(--muted);
+  line-height: 1.4;
+}
+
+.tool-cta {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  color: var(--ink2);
+}
+
+.tool-cta::after { content: ' →'; }
+
+@media(max-width:480px) {
+  .tools-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── SEMINAR AD ─── */
+.seminar-ad {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.seminar-ad-bg {
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a1040 50%, #0d1a3a 100%);
+  padding: 32px 28px;
+  position: relative;
+}
+
+/* 배경 도트 패턴 */
+.seminar-ad-bg::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events:none;
+}
+
+.seminar-ad-bg::after {
+  content:'';
+  position:absolute;
+  top:-60px; right:-60px;
+  width:200px; height:200px;
+  background: radial-gradient(circle, rgba(108,99,255,0.3) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+.ad-eyebrow {
+  display:inline-flex; align-items:center; gap:6px;
+  background: rgba(255,77,77,0.15);
+  border: 1px solid rgba(255,77,77,0.4);
+  color: #ff6b6b;
+  font-family:'Space Mono',monospace;
+  font-size:10px; letter-spacing:2px;
+  padding:5px 12px; border-radius:2px;
+  margin-bottom:16px;
+  text-transform:uppercase;
+}
+
+.ad-eyebrow::before {
+  content:'●';
+  font-size:8px;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.ad-title {
+  font-family:'Black Han Sans',sans-serif;
+  font-size:clamp(22px,5vw,32px);
+  color:#fff;
+  line-height:1.2;
+  margin-bottom:6px;
+}
+
+.ad-title em {
+  color:#ffd93d;
+  font-style:normal;
+}
+
+.ad-subtitle {
+  font-size:13px;
+  color:rgba(255,255,255,0.6);
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+.ad-info-row {
+  display:flex; flex-wrap:wrap; gap:10px;
+  margin-bottom:24px;
+}
+
+.ad-info-chip {
+  display:flex; align-items:center; gap:6px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius:6px;
+  padding:8px 12px;
+  color:rgba(255,255,255,0.85);
+  font-size:12px;
+}
+
+.ad-info-chip .ic { font-size:14px; }
+
+.ad-divider {
+  height:1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  margin-bottom:20px;
+}
+
+.ad-match-box {
+  background: rgba(255,217,61,0.08);
+  border: 1px solid rgba(255,217,61,0.25);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:20px;
+}
+
+.ad-match-label {
+  font-family:'Space Mono',monospace;
+  font-size:10px; letter-spacing:1.5px;
+  color:rgba(255,217,61,0.7);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+
+.ad-match-text {
+  font-size:13px;
+  color:rgba(255,255,255,0.9);
+  line-height:1.6;
+}
+
+.ad-match-text strong { color:#ffd93d; }
+
+.ad-cta-row {
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+}
+
+.btn-seminar {
+  flex:1; min-width:160px;
+  padding:16px 24px;
+  background: linear-gradient(135deg, #ff4d4d, #ff8c42);
+  color:white;
+  border:none; border-radius:10px;
+  font-family:'Black Han Sans',sans-serif;
+  font-size:17px;
+  cursor:pointer;
+  text-align:center;
+  transition:transform .15s, box-shadow .15s;
+  box-shadow: 0 4px 20px rgba(255,77,77,0.4);
+  text-decoration:none;
+  display:block;
+  line-height:1;
+}
+.btn-seminar:hover { transform:translateY(-2px); box-shadow:0 6px 28px rgba(255,77,77,0.55); }
+.btn-seminar small { display:block; font-family:'Noto Sans KR',sans-serif; font-size:11px; font-weight:400; margin-top:4px; opacity:.85; }
+
+.ad-powered {
+  display:flex; align-items:center; gap:8px;
+  justify-content:flex-end;
+  margin-top:16px;
+  padding-top:14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.ad-sdc-logo {
+  font-family:'Space Mono',monospace;
+  font-size:11px; font-weight:700;
+  color:rgba(255,255,255,0.4);
+  letter-spacing:1px;
+}
+
+.ad-sdc-logo span {
+  color:rgba(255,255,255,0.7);
+  font-size:13px;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:480px) {
+  .traits-grid { grid-template-columns:1fr; }
+  .celeb-row { flex-direction:column; }
+  .q-wrap { padding:24px 20px; }
+  .result-card { padding:28px 20px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- INTRO -->
+<div id="intro">
+  <div>
+    <div class="logo-chip">AI DNA TEST v2.0</div>
+    <div class="intro-title">
+      나는 어떤<br><em>AI DNA</em>를<br>가졌을까?
+    </div>
+    <p class="intro-sub">16가지 질문으로 알아보는<br>나의 AI 활용 유형 &amp; 닮은 테크 리더</p>
+    <div class="intro-tags">
+      <span class="tag">#AI성향</span>
+      <span class="tag">#MBTI×AI</span>
+      <span class="tag">#테크리더매칭</span>
+      <span class="tag">#16문항</span>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">테스트 시작하기 →</button>
+    <p class="intro-note">약 3분 소요 · 무료 · 개인정보 수집 없음</p>
+    <p style="margin-top:20px;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted)">
+      made with 🧠 by <strong style="color:var(--ink2)">SDC AI Lab</strong>
+    </p>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="quiz-header">
+    <div class="q-counter"><strong id="qnum">1</strong> <span id="qtotal">/ 16</span></div>
+    <div class="prog-dots" id="dots"></div>
+  </div>
+  <div class="q-wrap" id="qwrap">
+    <span class="q-category" id="qcat"></span>
+    <div class="q-text" id="qtext"></div>
+    <div class="q-sub" id="qsub"></div>
+    <div class="options" id="opts"></div>
+  </div>
+  <div class="nav-row">
+    <button class="btn-nav secondary" id="btnPrev" onclick="go(-1)" style="display:none">← 이전</button>
+    <button class="btn-nav primary" id="btnNext" onclick="go(1)" disabled>다음 →</button>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="dna-spinner"></div>
+  <div class="loading-msg">DNA 분석 중...</div>
+  <div class="loading-sub" id="loadMsg">AI 성향 계산 중</div>
+</div>
+
+<!-- RESULT -->
+<div id="result"></div>
+
+<div class="copy-toast" id="toast">🔗 링크 복사 완료!</div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ═══════════════════════════════════════════
+   QUESTIONS  (16개 – AI 8 + MBTI성향 8 혼합)
+═══════════════════════════════════════════ */
+const Qs = [
+  // ── Q1 AI ──
+  {
+    cat:'AI 실력', cls:'cat-ai',
+    text:'AI 도구를 어떻게 배웠나요?',
+    sub:'가장 가까운 방법을 하나만 선택해 주세요.',
+    opts:[
+      {t:'유튜브나 블로그 보면서 혼자 익혔어요',       scores:{T:1,E:0,P:1,B:0}},
+      {t:'동료나 지인이 알려줘서 시작했어요',           scores:{T:0,E:1,P:0,B:0}},
+      {t:'공식 문서·강의를 체계적으로 공부했어요',      scores:{T:2,E:0,P:0,B:1}},
+      {t:'일단 써보면서 깨달았어요 (RTFM? 그게 뭐죠)', scores:{T:1,E:1,P:2,B:0}},
+    ]
+  },
+  // ── Q2 MBTI성향 ──
+  {
+    cat:'성향', cls:'cat-mbti',
+    text:'새로운 기술이 나왔을 때 당신은?',
+    sub:'솔직한 첫 반응을 골라주세요.',
+    opts:[
+      {t:'"일단 설치!" 바로 써본다',                   scores:{T:0,E:1,P:2,B:0}},
+      {t:'"리뷰 먼저." 충분히 검증 후 도입',            scores:{T:1,E:0,P:0,B:2}},
+      {t:'"왜 필요하지?" 필요성부터 따진다',             scores:{T:2,E:0,P:0,B:1}},
+      {t:'"친구들은 쓰나?" 주변 반응을 먼저 본다',       scores:{T:0,E:2,P:1,B:0}},
+    ]
+  },
+  // ── Q3 AI ──
+  {
+    cat:'AI 실력', cls:'cat-ai',
+    text:'프롬프트를 작성할 때 보통 얼마나 공을 들이나요?',
+    sub:'평소 스타일을 가장 잘 나타내는 것을 골라주세요.',
+    opts:[
+      {t:'"번역해줘" 한 줄이면 충분',                   scores:{T:0,E:1,P:2,B:0}},
+      {t:'2~3줄로 맥락을 설명함',                       scores:{T:1,E:1,P:1,B:0}},
+      {t:'역할·형식·제약·예시를 모두 명시함',            scores:{T:3,E:0,P:0,B:1}},
+      {t:'시스템 프롬프트를 별도로 설계·관리함',          scores:{T:3,E:0,P:0,B:3}},
+    ]
+  },
+  // ── Q4 MBTI성향 ──
+  {
+    cat:'성향', cls:'cat-mbti',
+    text:'팀 프로젝트에서 당신의 역할은 보통?',
+    sub:'자연스럽게 맡게 되는 포지션을 골라주세요.',
+    opts:[
+      {t:'아이디어를 폭발적으로 쏟아내는 브레인',        scores:{T:1,E:2,P:2,B:0}},
+      {t:'계획 세우고 체크리스트 관리하는 플래너',        scores:{T:1,E:0,P:0,B:3}},
+      {t:'팀 분위기 살피며 갈등 중재하는 허브',          scores:{T:0,E:3,P:1,B:0}},
+      {t:'혼자 깊이 파고들어 핵심을 해결하는 스페셜리스트', scores:{T:3,E:0,P:0,B:1}},
+    ]
+  },
+  // ── Q5 AI ──
+  {
+    cat:'AI 실력', cls:'cat-ai',
+    text:'AI가 틀린 답을 줬을 때 어떻게 하나요?',
+    sub:'가장 자주 하는 행동을 선택해 주세요.',
+    opts:[
+      {t:'그냥 다시 물어본다',                          scores:{T:0,E:0,P:2,B:0}},
+      {t:'구글에서 사실 확인 후 재질문',                 scores:{T:1,E:0,P:1,B:1}},
+      {t:'더 구체적인 프롬프트로 다시 시도',              scores:{T:2,E:0,P:1,B:1}},
+      {t:'"hallucination이네." 원인 파악 후 접근법 변경', scores:{T:3,E:0,P:0,B:2}},
+    ]
+  },
+  // ── Q6 MBTI성향 ──
+  {
+    cat:'성향', cls:'cat-mbti',
+    text:'주말 오전, 아무 계획이 없을 때 당신은?',
+    sub:'솔직하게 고르세요. 정답 없습니다.',
+    opts:[
+      {t:'즉흥적으로 어딘가 나간다',                    scores:{T:0,E:2,P:3,B:0}},
+      {t:'집에서 혼자 관심사 탐구 (코딩·책·영상)',       scores:{T:2,E:0,P:1,B:1}},
+      {t:'친구한테 연락해서 뭔가 같이 한다',              scores:{T:0,E:3,P:1,B:0}},
+      {t:'지난 주 못다 한 할 일 목록을 처리한다',         scores:{T:1,E:0,P:0,B:3}},
+    ]
+  },
+  // ── Q7 AI ──
+  {
+    cat:'AI 실력', cls:'cat-ai',
+    text:'지금까지 써본 AI/자동화 도구 종류는?',
+    sub:'텍스트·이미지·코드·음성·자동화 모두 포함.',
+    opts:[
+      {t:'1~2가지 (주로 ChatGPT만)',                   scores:{T:0,E:0,P:1,B:0}},
+      {t:'3~5가지 다양하게',                            scores:{T:1,E:1,P:1,B:0}},
+      {t:'6~10가지, 상황별로 골라 씀',                  scores:{T:2,E:1,P:1,B:1}},
+      {t:'10가지 이상, 비교 평가도 해봄',                scores:{T:3,E:1,P:1,B:2}},
+    ]
+  },
+  // ── Q8 MBTI성향 ──
+  {
+    cat:'성향', cls:'cat-mbti',
+    text:'어떤 목표가 생겼을 때 당신의 첫 행동은?',
+    sub:'가장 자연스러운 첫 반응을 고르세요.',
+    opts:[
+      {t:'바로 실행한다. 계획은 하다가 세운다',           scores:{T:0,E:1,P:3,B:0}},
+      {t:'로드맵을 먼저 그린 후 단계적으로 진행',         scores:{T:1,E:0,P:0,B:3}},
+      {t:'관련 사람들을 모아 같이 한다',                  scores:{T:0,E:3,P:1,B:0}},
+      {t:'혼자 리서치를 충분히 한 후 착수',               scores:{T:3,E:0,P:1,B:1}},
+    ]
+  },
+  // ── Q9 AI ──
+  {
+    cat:'AI 실력', cls:'cat-ai',
+    text:'AI를 업무에 어디까지 활용하고 있나요?',
+    sub:'현재 가장 고도화된 사용 방식을 선택하세요.',
+    opts:[
+      {t:'검색·번역 대용으로',                           scores:{T:0,E:0,P:1,B:0}},
+      {t:'문서 작성·요약·아이디어 보조',                  scores:{T:1,E:1,P:1,B:0}},
+      {t:'코드 작성·API 연동·자동화 파이프라인 구축',      scores:{T:3,E:0,P:1,B:2}},
+      {t:'AI 에이전트·멀티모델 아키텍처 직접 설계·운영',   scores:{T:3,E:0,P:1,B:3}},
+    ]
+  },
+  // ── Q10 MBTI성향 ──
+  {
+    cat:'성향', cls:'cat-mbti',
+    text:'발표나 강의를 들을 때 당신은?',
+    sub:'솔직한 모습을 선택해 주세요.',
+    opts:[
+      {t:'앞줄에서 질문 적극적으로 함',                  scores:{T:0,E:3,P:1,B:0}},
+      {t:'뒷자리에서 혼자 깊이 메모함',                  scores:{T:3,E:0,P:0,B:1}},
+      {t:'강의 후 주변 사람과 토론함',                   scores:{T:1,E:2,P:1,B:0}},
+      {t:'나중에 혼자 복습할 자료 정리에 집중',           scores:{T:1,E:0,P:0,B:3}},
+    ]
+  },
+  // ── Q11 AI ──
+  {
+    cat:'AI 실력', cls:'cat-ai',
+    text:'AI 관련 정보를 주로 어떻게 얻나요?',
+    sub:'가장 주된 채널을 골라주세요.',
+    opts:[
+      {t:'SNS·유튜브 알고리즘에 뜨는 것을 봄',           scores:{T:0,E:1,P:1,B:0}},
+      {t:'뉴스레터·커뮤니티 구독',                       scores:{T:1,E:2,P:0,B:1}},
+      {t:'논문·공식 블로그·GitHub 직접 읽음',            scores:{T:3,E:0,P:0,B:2}},
+      {t:'직접 테스트하고 비교하며 정보 생산',             scores:{T:3,E:1,P:2,B:1}},
+    ]
+  },
+  // ── Q12 MBTI성향 ──
+  {
+    cat:'성향', cls:'cat-mbti',
+    text:'누군가 나에게 조언을 구할 때, 나는?',
+    sub:'자연스러운 반응을 선택해 주세요.',
+    opts:[
+      {t:'먼저 공감하고 감정을 들어줌',                  scores:{T:0,E:3,P:1,B:0}},
+      {t:'즉시 솔루션을 제시함',                         scores:{T:2,E:1,P:2,B:0}},
+      {t:'질문으로 상대가 스스로 답 찾게 도움',           scores:{T:1,E:1,P:0,B:2}},
+      {t:'데이터와 사례를 찾아서 논리적으로 설명',         scores:{T:3,E:0,P:0,B:1}},
+    ]
+  },
+  // ── Q13 AI ──
+  {
+    cat:'AI 실력', cls:'cat-ai',
+    text:'AI 시대에 본인의 경쟁력을 어디서 찾나요?',
+    sub:'가장 공감가는 항목을 선택해 주세요.',
+    opts:[
+      {t:'AI를 잘 쓰는 속도와 효율',                    scores:{T:1,E:0,P:3,B:0}},
+      {t:'AI가 못 하는 감성·관계·공감 영역',             scores:{T:0,E:3,P:0,B:0}},
+      {t:'AI 시스템 자체를 설계하고 만드는 능력',         scores:{T:3,E:0,P:0,B:2}},
+      {t:'AI를 조직/팀에 전파·교육하는 역할',             scores:{T:1,E:2,P:0,B:1}},
+    ]
+  },
+  // ── Q14 MBTI성향 ──
+  {
+    cat:'성향', cls:'cat-mbti',
+    text:'리스크가 있는 결정을 내릴 때 당신은?',
+    sub:'가장 가까운 성향을 골라주세요.',
+    opts:[
+      {t:'"해보지 않으면 모른다." 일단 실행',             scores:{T:0,E:1,P:3,B:0}},
+      {t:'"최악 시나리오는?" 리스크 먼저 계산',            scores:{T:1,E:0,P:0,B:3}},
+      {t:'"주변 의견은?" 여러 사람과 논의 후 결정',        scores:{T:0,E:3,P:1,B:0}},
+      {t:'"논리적으로." 데이터 기반 의사결정',             scores:{T:3,E:0,P:1,B:1}},
+    ]
+  },
+  // ── Q15 AI ──
+  {
+    cat:'AI 실력', cls:'cat-ai',
+    text:'AI가 내 직업을 대체할 가능성에 대해?',
+    sub:'솔직한 생각을 골라주세요.',
+    opts:[
+      {t:'걱정보다 기회가 더 크다고 본다',                scores:{T:1,E:1,P:2,B:0}},
+      {t:'나는 AI를 만드는 쪽이라 해당 없음',             scores:{T:3,E:0,P:0,B:2}},
+      {t:'AI와 협업 역량을 이미 키우고 있다',              scores:{T:2,E:1,P:1,B:1}},
+      {t:'관계·감성이 핵심이라 대체 어렵다고 본다',        scores:{T:0,E:3,P:0,B:0}},
+    ]
+  },
+  // ── Q16 MBTI성향 ──
+  {
+    cat:'성향', cls:'cat-mbti',
+    text:'당신이 가장 에너지를 받는 상황은?',
+    sub:'진짜로 "살아있다!"는 느낌이 드는 순간.',
+    opts:[
+      {t:'새로운 아이디어가 머릿속에서 폭발할 때',         scores:{T:1,E:1,P:3,B:0}},
+      {t:'복잡한 문제를 혼자 완벽하게 해결했을 때',        scores:{T:3,E:0,P:0,B:1}},
+      {t:'사람들과 신나게 대화하고 아이디어 교환할 때',     scores:{T:0,E:3,P:1,B:0}},
+      {t:'계획대로 완벽히 실행되어 결과가 나왔을 때',       scores:{T:1,E:0,P:0,B:3}},
+    ]
+  },
+];
+
+/* ═══════════════════════════════════════════
+   TYPES  (8가지 유형)
+   축: T=기술깊이(0~24), E=사교성(0~24), P=실험성(0~24), B=체계성(0~24)
+═══════════════════════════════════════════ */
+const TYPES = [
+  {
+    id:'ARCHITECT',
+    cond: s => s.T>=14 && s.B>=10,
+    emoji:'🔭', code:'T↑ B↑', name:'AI 아키텍트', color:'#2d6be4',
+    stripe:'linear-gradient(90deg,#2d6be4,#60a5fa)',
+    desc:'기술 깊이와 체계성을 동시에 갖춘 진정한 AI 시스템 설계자. 멀티모델 파이프라인, 에이전트 아키텍처, 자동화 인프라를 직접 설계하고 운영합니다. 당신에게 AI는 단순 도구가 아닌 조직의 뼈대입니다.',
+    strengths:['시스템 사고·아키텍처 설계','프롬프트 엔지니어링 고도화','자동화 파이프라인 구축'],
+    weakness:'빠른 실행보다 완벽한 설계를 선호해 초기 속도가 느릴 수 있음',
+    celeb:[
+      {name:'샘 알트먼', role:'OpenAI CEO', emoji:'🤖', match:'비전×시스템 설계자'},
+      {name:'앤드류 응', role:'AI 석학·Coursera 공동창업', emoji:'🎓', match:'교육×기술 아키텍트'},
+    ],
+    stats:{T:90,E:35,P:55,B:85},
+    tip:'이미 상위 5%. 이제 지식을 콘텐츠화하거나 팀을 리드하는 단계로 나아가세요.',
+    tools:[
+      {name:'Claude Pro', desc:'복잡한 시스템 설계·코드 리뷰에 최적', tag:'핵심 추천', emoji:'🧠', url:'https://claude.ai', affiliate:true},
+      {name:'Cursor IDE', desc:'AI 코드 에디터 — 아키텍트의 필수 도구', tag:'개발', emoji:'💻', url:'https://cursor.sh', affiliate:true},
+      {name:'Make.com', desc:'노코드 자동화 파이프라인 구축', tag:'자동화', emoji:'⚙️', url:'https://make.com', affiliate:true},
+      {name:'Notion AI', desc:'지식 베이스 + AI 문서 관리', tag:'생산성', emoji:'📋', url:'https://notion.so', affiliate:true},
+    ],
+  },
+  {
+    id:'VISIONARY',
+    cond: s => s.T>=10 && s.P>=14 && s.B<10,
+    emoji:'🚀', code:'T↑ P↑', name:'AI 비저너리', color:'#ff4d4d',
+    stripe:'linear-gradient(90deg,#ff4d4d,#ff8c42)',
+    desc:'기술 이해도가 높고 실험을 두려워하지 않는 개척자. 신기술이 나오면 누구보다 빨리 도입해 가능성을 탐색합니다. 때로는 완성도보다 속도를 택하지만, 그게 당신의 최대 무기입니다.',
+    strengths:['신기술 조기 발견·채택','빠른 프로토타이핑','트렌드 선점 능력'],
+    weakness:'완성도보다 속도를 택해 마무리가 약할 수 있음',
+    celeb:[
+      {name:'일론 머스크', role:'Tesla·xAI·SpaceX CEO', emoji:'⚡', match:'무모한 비전가'},
+      {name:'그렉 브록먼', role:'OpenAI 공동창업자', emoji:'🛠️', match:'빌더×비저너리'},
+    ],
+    stats:{T:75,E:45,P:90,B:30},
+    tip:'아이디어를 "완성"까지 가져가는 실행 파트너를 옆에 두세요.',
+    tools:[
+      {name:'ChatGPT Plus', desc:'최신 GPT-4o · 빠른 실험에 최적', tag:'핵심 추천', emoji:'✨', url:'https://chat.openai.com', affiliate:true},
+      {name:'Perplexity Pro', desc:'실시간 정보 수집 + AI 분석', tag:'리서치', emoji:'🔍', url:'https://perplexity.ai', affiliate:true},
+      {name:'Midjourney', desc:'아이디어를 즉시 이미지로 시각화', tag:'이미지 AI', emoji:'🎨', url:'https://midjourney.com', affiliate:true},
+      {name:'Replit', desc:'브라우저에서 즉시 코딩·배포', tag:'프로토타입', emoji:'🚀', url:'https://replit.com', affiliate:true},
+    ],
+  },
+  {
+    id:'CONNECTOR',
+    cond: s => s.E>=14 && s.P>=10,
+    emoji:'🌐', code:'E↑ P↑', name:'AI 커넥터', color:'#00b894',
+    stripe:'linear-gradient(90deg,#00b894,#00cec9)',
+    desc:'AI를 사람과 연결하는 마법사. 기술 깊이보다 활용 맥락을 읽는 직관이 뛰어납니다. AI 도구를 커뮤니티·조직·팀에 전파하고 다리 역할을 합니다. 세상에서 AI 보급 속도를 높이는 핵심 유형.',
+    strengths:['AI 커뮤니티·네트워크 빌딩','사람들에게 AI 전도','사용 맥락 파악 능력'],
+    weakness:'기술 깊이보다 폭에 치우쳐 깊은 구현이 약할 수 있음',
+    celeb:[
+      {name:'리드 호프만', role:'LinkedIn 공동창업자', emoji:'🤝', match:'네트워크 비저너리'},
+      {name:'가이 가와사키', role:'전 애플 에반젤리스트', emoji:'📣', match:'기술 전도사'},
+    ],
+    stats:{T:40,E:90,P:70,B:35},
+    tip:'당신의 네트워크가 경쟁력. AI 커뮤니티 운영이나 교육 사업이 천직입니다.',
+    tools:[
+      {name:'ChatGPT Plus', desc:'소통·기획·강의자료 제작에 최적', tag:'핵심 추천', emoji:'💬', url:'https://chat.openai.com', affiliate:true},
+      {name:'Canva AI', desc:'AI로 콘텐츠·발표자료 10배 빠르게', tag:'디자인', emoji:'🎨', url:'https://canva.com', affiliate:true},
+      {name:'Zapier', desc:'앱 연동 자동화 — 코딩 없이 가능', tag:'자동화', emoji:'⚡', url:'https://zapier.com', affiliate:true},
+      {name:'Notion AI', desc:'팀 지식 공유 + AI 요약·정리', tag:'협업', emoji:'📋', url:'https://notion.so', affiliate:true},
+    ],
+  },
+  {
+    id:'OPTIMIZER',
+    cond: s => s.T>=8 && s.B>=14 && s.E<12,
+    emoji:'⚙️', code:'T↑ B↑↑', name:'AI 옵티마이저', color:'#7c3aed',
+    stripe:'linear-gradient(90deg,#7c3aed,#a78bfa)',
+    desc:'체계와 데이터를 사랑하는 AI 최적화 전문가. 무작위로 사용하지 않습니다. ROI, 비용 효율, 품질 기준을 설정하고 AI 도입을 조직적으로 관리합니다. 소리 없이 가장 많은 성과를 냅니다.',
+    strengths:['AI 도입 프로세스 체계화','성능·비용 최적화','데이터 기반 의사결정'],
+    weakness:'과도한 계획 선호로 빠른 실험 기회를 놓칠 수 있음',
+    celeb:[
+      {name:'젠슨 황', role:'NVIDIA CEO', emoji:'💚', match:'체계적 기술 혁신가'},
+      {name:'사티아 나델라', role:'Microsoft CEO', emoji:'☁️', match:'조직적 AI 전환 리더'},
+    ],
+    stats:{T:70,E:30,P:40,B:92},
+    tip:'실행 속도를 의도적으로 높이는 훈련을 병행하면 최강이 됩니다.',
+    tools:[
+      {name:'Claude Pro', desc:'문서 분석·데이터 정리·보고서에 최적', tag:'핵심 추천', emoji:'📊', url:'https://claude.ai', affiliate:true},
+      {name:'Notion AI', desc:'체계적 지식 관리 + AI 자동화', tag:'생산성', emoji:'📋', url:'https://notion.so', affiliate:true},
+      {name:'Make.com', desc:'반복 업무 자동화 — ROI 즉시 측정 가능', tag:'자동화', emoji:'⚙️', url:'https://make.com', affiliate:true},
+      {name:'Gamma.app', desc:'AI로 보고서·PT 자동 생성', tag:'문서', emoji:'📄', url:'https://gamma.app', affiliate:true},
+    ],
+  },
+  {
+    id:'CREATIVE',
+    cond: s => s.P>=12 && s.E>=10 && s.T<10,
+    emoji:'🎨', code:'P↑ E↑', name:'AI 크리에이터', color:'#f4b942',
+    stripe:'linear-gradient(90deg,#f4b942,#ff8c42)',
+    desc:'AI를 창의적 표현 도구로 가장 잘 활용하는 유형. 콘텐츠, 디자인, 스토리텔링에서 AI를 자유자재로 씁니다. 기술 원리보다 "이걸로 뭘 만들지?"에 집중합니다. 지금 가장 뜨는 포지션.',
+    strengths:['AI 활용 콘텐츠 제작','창의적 프롬프팅','AI×감성의 조합'],
+    weakness:'기술 기반이 약해 복잡한 자동화나 API 연동이 벽으로 느껴질 수 있음',
+    celeb:[
+      {name:'미스트랄 AI 팀', role:'유럽 AI 스타트업', emoji:'🎭', match:'창의적 기술 개척자'},
+      {name:'MrBeast', role:'유튜브 크리에이터', emoji:'🎬', match:'AI 활용 콘텐츠 혁신가'},
+    ],
+    stats:{T:30,E:70,P:85,B:25},
+    tip:'API나 no-code 자동화를 하나만 배우면 크리에이터×빌더의 조합이 됩니다.',
+    tools:[
+      {name:'ChatGPT Plus', desc:'카피·스크립트·SNS 콘텐츠 작성에 최적', tag:'핵심 추천', emoji:'✍️', url:'https://chat.openai.com', affiliate:true},
+      {name:'Midjourney', desc:'텍스트 → 이미지 AI 생성', tag:'이미지', emoji:'🖼️', url:'https://midjourney.com', affiliate:true},
+      {name:'Canva AI', desc:'콘텐츠·썸네일·SNS 이미지 자동 제작', tag:'디자인', emoji:'🎨', url:'https://canva.com', affiliate:true},
+      {name:'ElevenLabs', desc:'AI 음성 생성 — 유튜브·팟캐스트', tag:'음성', emoji:'🎙️', url:'https://elevenlabs.io', affiliate:true},
+    ],
+  },
+  {
+    id:'ANALYST',
+    cond: s => s.T>=10 && s.B>=8 && s.P<10 && s.E<10,
+    emoji:'🔬', code:'T↑ B↑', name:'AI 애널리스트', color:'#0984e3',
+    stripe:'linear-gradient(90deg,#0984e3,#74b9ff)',
+    desc:'AI를 검증하고 분석하는 냉철한 비평가. 새로운 도구를 바로 쓰기보다 충분히 검토하고 도입합니다. 조직 내 AI 도입의 리스크를 가장 먼저 발견하고 대안을 제시합니다.',
+    strengths:['AI 리스크 분석·검증','비판적 사고','조직 내 AI 품질 관리'],
+    weakness:'지나친 신중함이 기회 비용을 만들 수 있음',
+    celeb:[
+      {name:'케이트 크로포드', role:'AI 연구자·저자', emoji:'📊', match:'비판적 AI 분석가'},
+      {name:'유발 하라리', role:'역사학자·미래학자', emoji:'📚', match:'기술 맥락 분석가'},
+    ],
+    stats:{T:65,E:20,P:25,B:75},
+    tip:'분석 결과를 실행으로 이어지도록 "속도" 측면을 의식적으로 추가하세요.',
+    tools:[
+      {name:'Perplexity Pro', desc:'출처 기반 AI 검색 — 팩트체크에 최적', tag:'핵심 추천', emoji:'🔍', url:'https://perplexity.ai', affiliate:true},
+      {name:'Claude Pro', desc:'긴 문서 분석·요약·비교에 탁월', tag:'분석', emoji:'📄', url:'https://claude.ai', affiliate:true},
+      {name:'Julius AI', desc:'데이터 분석·차트 자동 생성', tag:'데이터', emoji:'📊', url:'https://julius.ai', affiliate:true},
+      {name:'Notion AI', desc:'분석 결과 체계적 문서화', tag:'문서화', emoji:'📋', url:'https://notion.so', affiliate:true},
+    ],
+  },
+  {
+    id:'HUMANIST',
+    cond: s => s.E>=14 && s.P<10,
+    emoji:'🌱', code:'E↑ B↑', name:'AI 휴머니스트', color:'#00b894',
+    stripe:'linear-gradient(90deg,#27ae60,#00b894)',
+    desc:'기술보다 사람을 먼저 생각하는 따뜻한 AI 사용자. AI를 감정·공감·관계의 영역에서 활용하며 팀의 심리적 안전망 역할을 합니다. AI가 가져오는 변화에서 인간다움의 가치를 지키는 유형.',
+    strengths:['AI × 공감 결합','팀 내 AI 수용성 높이기','인간 중심 AI 설계 감각'],
+    weakness:'기술 깊이에 대한 접근이 막막하게 느껴질 수 있음',
+    celeb:[
+      {name:'브레네 브라운', role:'연구자·작가', emoji:'💛', match:'공감×리더십 전문가'},
+      {name:'사이먼 시넥', role:'리더십 코치·작가', emoji:'🌿', match:'WHY 중심 사상가'},
+    ],
+    stats:{T:20,E:90,P:35,B:50},
+    tip:'기술 파트너를 곁에 두고 본인의 감성·관계 강점에 집중하세요.',
+    tools:[
+      {name:'ChatGPT Plus', desc:'대화·코칭·감정 처리 글쓰기에 최적', tag:'핵심 추천', emoji:'💬', url:'https://chat.openai.com', affiliate:true},
+      {name:'Canva AI', desc:'감성 있는 콘텐츠·카드 제작', tag:'표현', emoji:'🎨', url:'https://canva.com', affiliate:true},
+      {name:'Otter.ai', desc:'회의·대화 자동 녹취·요약', tag:'협업', emoji:'🎙️', url:'https://otter.ai', affiliate:true},
+      {name:'Grammarly', desc:'AI 글쓰기 보조 — 따뜻한 톤 유지', tag:'글쓰기', emoji:'✍️', url:'https://grammarly.com', affiliate:true},
+    ],
+  },
+  {
+    id:'EXPLORER',
+    cond: () => true,
+    emoji:'🧭', code:'P↑', name:'AI 익스플로러', color:'#636e72',
+    stripe:'linear-gradient(90deg,#636e72,#b2bec3)',
+    desc:'아직 AI 활용의 지형을 탐색 중인 잠재적 고수. 지금 이 테스트를 하고 있다는 것 자체가 변화의 신호입니다. 어느 방향으로든 발전 가능성이 열려 있고, 지금이 가장 좋은 시작점입니다.',
+    strengths:['열린 마음','빠른 학습 잠재력','다양한 방향 가능성'],
+    weakness:'아직 AI 도구와 충분한 시간을 보내지 않았을 수 있음',
+    celeb:[
+      {name:'빌 게이츠', role:'초기 MS·지금 박애주의자', emoji:'📖', match:'끝없는 학습자'},
+      {name:'나발 라비칸트', role:'AngelList 창업자', emoji:'🧘', match:'지식 탐험가'},
+    ],
+    stats:{T:30,E:40,P:55,B:40},
+    tip:'하루 10분씩 한 가지 AI 도구를 30일 사용해보세요. 유형이 바뀝니다.',
+    tools:[
+      {name:'ChatGPT (무료)', desc:'지금 당장 시작할 수 있는 가장 쉬운 AI', tag:'첫 시작', emoji:'🎯', url:'https://chat.openai.com', affiliate:false},
+      {name:'Claude (무료)', desc:'더 자연스러운 대화 · 문서 작업에 강함', tag:'추천', emoji:'🧠', url:'https://claude.ai', affiliate:false},
+      {name:'Canva AI (무료)', desc:'AI 디자인 — 회원가입만 하면 바로 사용', tag:'디자인', emoji:'🎨', url:'https://canva.com', affiliate:false},
+      {name:'Perplexity (무료)', desc:'AI 검색엔진 — 구글 대체재', tag:'검색', emoji:'🔍', url:'https://perplexity.ai', affiliate:false},
+    ],
+  },
+];
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let cur = 0;
+let ans = new Array(Qs.length).fill(null);
+
+function startQuiz(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  buildDots();
+  renderQ();
+}
+
+function buildDots(){
+  const d=document.getElementById('dots');
+  d.innerHTML='';
+  Qs.forEach((_,i)=>{
+    const s=document.createElement('div');
+    s.className='dot'+(i===0?' active':'');
+    s.id='dot'+i;
+    d.appendChild(s);
+  });
+}
+
+function renderQ(){
+  const q=Qs[cur];
+  document.getElementById('qnum').textContent=cur+1;
+  document.getElementById('qwrap').style.animation='none';
+  document.getElementById('qwrap').offsetHeight;
+  document.getElementById('qwrap').style.animation='slideUp .35s ease both';
+
+  const cat=document.getElementById('qcat');
+  cat.textContent=q.cat;
+  cat.className='q-category '+q.cls;
+
+  document.getElementById('qtext').textContent=q.text;
+  document.getElementById('qsub').textContent=q.sub;
+
+  const opts=document.getElementById('opts');
+  opts.innerHTML='';
+  const keys=['A','B','C','D'];
+  q.opts.forEach((o,i)=>{
+    const div=document.createElement('div');
+    div.className='opt'+(ans[cur]===i?' sel':'');
+    div.innerHTML=`<div class="opt-key">${keys[i]}</div><div class="opt-txt">${o.t}</div>`;
+    div.onclick=()=>pick(i);
+    opts.appendChild(div);
+  });
+
+  document.getElementById('btnPrev').style.display=cur>0?'':'none';
+  document.getElementById('btnNext').disabled=ans[cur]===null;
+  document.getElementById('btnNext').textContent=cur===Qs.length-1?'결과 보기 🎯':'다음 →';
+
+  // dots
+  Qs.forEach((_,i)=>{
+    const d=document.getElementById('dot'+i);
+    d.className='dot'+(i<cur?'done':i===cur?'active':'');
+  });
+}
+
+function pick(i){
+  ans[cur]=i;
+  document.querySelectorAll('.opt').forEach((el,idx)=>
+    el.classList.toggle('sel',idx===i));
+  document.getElementById('btnNext').disabled=false;
+}
+
+function go(dir){
+  if(dir===1 && ans[cur]===null) return;
+  if(dir===-1 && cur===0) return;
+  cur+=dir;
+  if(cur<Qs.length){ renderQ(); }
+  else { calcResult(); }
+}
+
+/* ═══════════════════════════════════════════
+   CALC
+═══════════════════════════════════════════ */
+function calcResult(){
+  document.getElementById('quiz').style.display='none';
+  const ld=document.getElementById('loading');
+  ld.style.display='flex';
+
+  const msgs=['AI 성향 분석 중...','MBTI 패턴 추출 중...','유형 매칭 중...','결과 생성 중...'];
+  let mi=0;
+  const iv=setInterval(()=>{
+    document.getElementById('loadMsg').textContent=msgs[mi%msgs.length];
+    mi++;
+  },600);
+
+  setTimeout(()=>{
+    clearInterval(iv);
+    ld.style.display='none';
+    const scores={T:0,E:0,P:0,B:0};
+    ans.forEach((a,i)=>{
+      if(a===null)return;
+      const sc=Qs[i].opts[a].scores;
+      Object.keys(sc).forEach(k=>scores[k]+=sc[k]);
+    });
+    const type=TYPES.find(t=>t.cond(scores))||TYPES[TYPES.length-1];
+    showResult(type,scores);
+  },2800);
+}
+
+/* ═══════════════════════════════════════════
+   RESULT RENDER
+═══════════════════════════════════════════ */
+function showResult(type,scores){
+  const el=document.getElementById('result');
+  el.style.display='block';
+
+  // normalize stats for display (0~100)
+  const maxS=24;
+  const statPct={
+    T:Math.min(100,Math.round(scores.T/maxS*100)),
+    E:Math.min(100,Math.round(scores.E/maxS*100)),
+    P:Math.min(100,Math.round(scores.P/maxS*100)),
+    B:Math.min(100,Math.round(scores.B/maxS*100)),
+  };
+
+  const celebHtml=type.celeb.map(c=>`
+    <div class="celeb-item">
+      <div class="celeb-avatar" style="background:${type.color}22">${c.emoji}</div>
+      <div class="celeb-info">
+        <div class="celeb-name">${c.name}</div>
+        <div class="celeb-role">${c.role}</div>
+        <div class="celeb-match"># ${c.match}</div>
+      </div>
+    </div>`).join('');
+
+  const statColors=['#2d6be4','#00b894','#ff4d4d','#7c3aed'];
+  const statLabels=[
+    {k:'T',name:'기술 깊이'},
+    {k:'E',name:'사교·공감성'},
+    {k:'P',name:'실험·도전성'},
+    {k:'B',name:'체계·조직성'},
+  ];
+
+  const statHtml=statLabels.map((s,i)=>`
+    <div class="stat-row">
+      <div class="stat-meta">
+        <span class="stat-name">${s.name}</span>
+        <span class="stat-num">${statPct[s.k]}%</span>
+      </div>
+      <div class="stat-track">
+        <div class="stat-fill" data-w="${statPct[s.k]}" style="background:${statColors[i]};width:0%"></div>
+      </div>
+    </div>`).join('');
+
+  const strHtml=type.strengths.map(s=>`<li style="margin-bottom:6px;font-size:13px;line-height:1.6;color:var(--ink2)">✓ ${s}</li>`).join('');
+
+  el.innerHTML=`
+    <div class="result-card" style="--t-color:${type.color}">
+      <div style="position:absolute;top:0;left:0;right:0;height:6px;background:${type.stripe};border-radius:10px 10px 0 0"></div>
+
+      <div class="result-badge-row">
+        <span class="type-chip" style="background:${type.color}22;color:${type.color}">${type.code}</span>
+        <span class="type-chip" style="background:#f5f0e8;color:var(--muted)"># AI DNA</span>
+      </div>
+
+      <span class="result-emoji-big">${type.emoji}</span>
+      <div class="result-type-code">TYPE · ${type.id}</div>
+      <div class="result-name">${type.name}</div>
+      <div class="result-desc">${type.desc}</div>
+
+      <div class="celeb-section">
+        <div class="celeb-label">📌 닮은 테크 리더</div>
+        <div class="celeb-row">${celebHtml}</div>
+      </div>
+    </div>
+
+    <div class="traits-grid">
+      <div class="trait-card">
+        <h4>💪 강점</h4>
+        <ul style="padding-left:0;list-style:none">${strHtml}</ul>
+      </div>
+      <div class="trait-card">
+        <h4>⚠️ 주의점</h4>
+        <p>${type.weakness}</p>
+        <div style="margin-top:12px;padding:10px 12px;background:#fffbe6;border-radius:6px;border-left:3px solid var(--gold)">
+          <div style="font-size:11px;font-weight:700;color:#b7791f;margin-bottom:4px">💡 NEXT STEP</div>
+          <div style="font-size:12px;color:var(--ink2);line-height:1.5">${type.tip}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="radar-section">
+      <h3>📊 나의 AI DNA 프로파일</h3>
+      ${statHtml}
+    </div>
+
+    <!-- ★ RECOMMENDED TOOLS ★ -->
+    <div class="tools-section">
+      <div class="tools-header">
+        <h3>🛠️ ${type.name} 유형 추천 AI 도구</h3>
+        <span class="affiliate-notice">일부 제휴 링크 포함</span>
+      </div>
+      <div class="tools-grid">
+        ${type.tools.map(tool=>`
+          <a class="tool-card" href="${tool.url}" target="_blank" rel="noopener">
+            <div class="tool-card-top">
+              <span class="tool-emoji">${tool.emoji}</span>
+              <span class="tool-tag ${tool.tag==='핵심 추천'||tool.tag==='첫 시작'?'primary':''}">${tool.tag}</span>
+            </div>
+            <div class="tool-name">${tool.name}</div>
+            <div class="tool-desc">${tool.desc}</div>
+            <div class="tool-cta">시작하기</div>
+          </a>`).join('')}
+      </div>
+    </div>
+    <!-- /RECOMMENDED TOOLS -->
+
+    <!-- ★ SEMINAR AD ★ -->
+    <div class="seminar-ad">
+      <div class="seminar-ad-bg">
+        <div class="ad-eyebrow">2025 SDC 세미나 · 단 하루</div>
+
+        <div class="ad-title">
+          AI 시대의<br>치과·기공소<br><em>완전 자동화</em>
+        </div>
+        <div class="ad-subtitle">
+          ChatGPT 쓰는 것과 <strong style="color:rgba(255,255,255,0.9)">AI로 돈 버는 것</strong>은 다릅니다.<br>
+          실제 자동화 시스템을 직접 만들어보는 하루.
+        </div>
+
+        <div class="ad-info-row">
+          <div class="ad-info-chip"><span class="ic">📅</span> 2025년 5월 (확정 예정)</div>
+          <div class="ad-info-chip"><span class="ic">📍</span> 서울 (장소 추후 공지)</div>
+          <div class="ad-info-chip"><span class="ic">👥</span> 치과원장 · 기공소 원장 대상</div>
+          <div class="ad-info-chip"><span class="ic">🤝</span> 3Shape 협력 세미나</div>
+        </div>
+
+        <div class="ad-divider"></div>
+
+        <div class="ad-match-box">
+          <div class="ad-match-label">🎯 ${type.emoji} ${type.name} 유형에게 특히 추천</div>
+          <div class="ad-match-text">${getSeminarMatchMsg(type.id)}</div>
+        </div>
+
+        <div class="ad-cta-row">
+          <a class="btn-seminar" href="#" onclick="seminarCTA(event)">
+            세미나 사전 등록하기
+            <small>↗ 선착순 마감 예정</small>
+          </a>
+        </div>
+
+        <div class="ad-powered">
+          <div class="ad-sdc-logo">
+            Powered by <span>SDC · SubDesignCenter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /SEMINAR AD -->
+
+    <div class="share-card">
+      <h3>결과 공유하기 📲</h3>
+      <p>친구에게 보내서 서로 비교해 보세요!</p>
+      <div class="share-btns">
+        <button class="btn-share btn-kakao" onclick="shareKakao('${type.name}','${type.emoji}')">💬 카카오 공유</button>
+        <button class="btn-share btn-copy" onclick="copyLink()">🔗 링크 복사</button>
+        <button class="btn-share btn-retry" onclick="retry()">🔄 다시하기</button>
+      </div>
+    </div>
+  `;
+
+  // animate bars
+  setTimeout(()=>{
+    document.querySelectorAll('.stat-fill').forEach(f=>{
+      f.style.width=f.dataset.w+'%';
+    });
+  },200);
+}
+
+/* ─── SEMINAR MATCH MESSAGE ─── */
+function getSeminarMatchMsg(typeId){
+  const msgs = {
+    ARCHITECT:  `이미 AI 시스템을 구축하고 계신 분입니다. 이 세미나에서는 <strong>치과·기공소 특화 자동화 파이프라인 실전 설계</strong>와 API 비용 최적화 전략을 직접 다룹니다. 강의보다 워크샵에 가깝습니다.`,
+    VISIONARY:  `아이디어는 넘치지만 "완성"이 아쉬운 유형. 세미나에서 <strong>실제 작동하는 자동화 시스템을 하루 안에 완성</strong>하는 경험을 드립니다. 속도와 완성도를 동시에 잡는 방법론을 배웁니다.`,
+    CONNECTOR:  `당신의 강점은 전파력. <strong>AI 도입 컨설팅이나 교육 사업</strong>으로 연결할 수 있는 구체적인 로드맵을 세미나에서 함께 설계합니다. 강사 네트워크도 만들어 드립니다.`,
+    OPTIMIZER:  `체계적인 도입을 원하는 분께 딱 맞는 세미나입니다. <strong>ROI 계산법, 자동화 비용 시뮬레이션, 단계별 도입 로드맵</strong>을 데이터 기반으로 설계합니다.`,
+    CREATIVE:   `AI 크리에이터에서 <strong>AI 빌더로 업그레이드</strong>하는 세미나입니다. 코딩 없이도 자동화 시스템을 만드는 no-code 워크플로우를 직접 실습합니다.`,
+    ANALYST:    `검증 후 도입하는 성향에 맞게, <strong>실제 치과·기공소 도입 사례 데이터와 ROI 분석</strong>을 세미나에서 공개합니다. 납득이 되면 바로 실행할 수 있습니다.`,
+    HUMANIST:   `기술이 아닌 <strong>사람 중심의 AI 도입</strong>을 고민하는 분들을 위한 세미나이기도 합니다. 직원·환자·고객과의 관계에서 AI가 어떻게 신뢰를 높이는지 다룹니다.`,
+    EXPLORER:   `AI가 처음이거나 막막한 분께 <strong>가장 현실적인 첫 걸음</strong>을 드립니다. 세미나 당일, 실제로 작동하는 자동화 시스템 하나를 직접 만들어 가져가실 수 있습니다.`,
+  };
+  return msgs[typeId] || msgs.EXPLORER;
+}
+
+function seminarCTA(e){
+  e.preventDefault();
+  // 실제 등록 링크로 교체 예정
+  showToast('🔔 사전 등록 링크 준비 중입니다!');
+}
+
+/* ─── SHARE ─── */
+function shareKakao(name,emoji){
+  const text=`나의 AI DNA 유형은 "${emoji} ${name}" 입니다!\n나도 테스트해보기 → ${location.href}`;
+  if(navigator.share){
+    navigator.share({title:'AI DNA 테스트',text,url:location.href}).catch(()=>{});
+  } else {
+    copyText(text);
+    showToast('📋 텍스트 복사 완료! 직접 붙여넣기 해주세요.');
+  }
+}
+
+function copyLink(){
+  copyText(location.href);
+  showToast('🔗 링크 복사 완료!');
+}
+
+function copyText(t){
+  if(navigator.clipboard){navigator.clipboard.writeText(t);}
+  else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function retry(){
+  cur=0;
+  ans=new Array(Qs.length).fill(null);
+  document.getElementById('result').style.display='none';
+  document.getElementById('result').innerHTML='';
+  document.getElementById('quiz').style.display='block';
+  buildDots();
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
